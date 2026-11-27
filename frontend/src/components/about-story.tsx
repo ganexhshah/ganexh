@@ -103,7 +103,7 @@ export function AboutStory({ className = "" }: AboutStoryProps) {
                 src="/profile-ClwFbffV.jpg"
                 alt="Ganesh Shah"
                 fill
-                priority
+                loading="lazy"
                 className="object-cover"
                 sizes="(max-width: 640px) 96px, (max-width: 768px) 128px, 144px"
               />

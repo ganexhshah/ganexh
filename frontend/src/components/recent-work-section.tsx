@@ -80,6 +80,7 @@ export function RecentWorkSection() {
                     src={item.thumbnail}
                     alt={`${item.title} Preview`}
                     fill
+                    loading="lazy"
                     unoptimized={item.thumbnail.endsWith(".svg") || item.thumbnail.includes(".svg")}
                     className="object-cover object-top"
                     sizes="(max-width: 768px) 100vw, 320px"
@@ -124,6 +125,7 @@ export function RecentWorkSection() {
                           src={item.logo}
                           alt=""
                           className="size-3 object-contain"
+                          loading="lazy"
                         />
                       </div>
 

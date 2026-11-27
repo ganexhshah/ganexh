@@ -91,6 +91,7 @@ function BlogCard({
             src={post.image}
             alt={post.title}
             fill
+            loading="lazy"
             className="object-cover"
             sizes="335px"
           />

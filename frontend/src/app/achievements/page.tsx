@@ -88,7 +88,7 @@ export default function AchievementsPage() {
                     src={item.image}
                     alt={item.title}
                     fill
-                    priority={index === 0}
+                    loading="lazy"
                     className="object-cover transition-transform duration-500 group-hover:scale-[1.03]"
                     sizes="(max-width: 640px) 100vw, 55vw"
                   />

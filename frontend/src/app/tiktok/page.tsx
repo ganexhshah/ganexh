@@ -158,7 +158,7 @@ export default function TikTokPage() {
             src="/tiktok-avatar.jpeg"
             alt="Ganesh Shah"
             fill
-            priority
+            preload
             className="object-cover"
             sizes="112px"
           />
@@ -227,6 +227,7 @@ export default function TikTokPage() {
                   src={item.image}
                   alt={item.title}
                   fill
+                  loading="lazy"
                   className="object-cover transition-transform duration-500 group-hover:scale-[1.03]"
                   sizes="(max-width: 448px) 100vw, 448px"
                 />

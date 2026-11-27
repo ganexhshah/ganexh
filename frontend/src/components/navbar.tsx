@@ -73,7 +73,7 @@ export function Navbar({ variant = "hero" }: NavbarProps) {
           alt="Ganesh Shah"
           width={140}
           height={40}
-          priority
+          preload
           className="h-8 w-auto object-contain sm:h-9"
         />
       </Link>

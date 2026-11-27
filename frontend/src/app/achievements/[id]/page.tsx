@@ -83,7 +83,7 @@ export default async function AchievementDetailPage({
             src={item.image}
             alt={item.title}
             fill
-            priority
+            preload
             className="object-cover object-center"
             sizes="(max-width: 896px) 100vw, 896px"
           />

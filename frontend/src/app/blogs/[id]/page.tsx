@@ -172,7 +172,7 @@ export default async function BlogDetailPage({ params }: BlogDetailPageProps) {
             src={post.image}
             alt={post.title}
             fill
-            priority
+            preload
             className="object-cover"
             sizes="(max-width: 768px) 100vw, 768px"
           />
@@ -348,4 +348,3 @@ function formatInlineMarkdown(text: string) {
     return part;
   });
 }
-

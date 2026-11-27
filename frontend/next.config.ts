@@ -31,6 +31,10 @@ const nextConfig: NextConfig = {
       },
       {
         protocol: "https",
+        hostname: "www.lbef.org",
+      },
+      {
+        protocol: "https",
         hostname: "svgl.app",
       },
     ],

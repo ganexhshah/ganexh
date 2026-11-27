@@ -65,6 +65,7 @@ function EducationSkillsColumn() {
                   src={item.image}
                   alt={item.institution}
                   fill
+                  loading="lazy"
                   className="rounded-full object-contain p-0.5"
                   sizes="56px"
                 />
@@ -129,6 +130,7 @@ function EducationSkillsColumn() {
                   alt={skill}
                   width={20}
                   height={20}
+                  loading="lazy"
                   className="size-5 sm:size-5.5 object-contain transition-transform group-hover/skill:scale-110"
                 />
               ) : (

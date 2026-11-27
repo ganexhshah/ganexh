@@ -1,5 +1,12 @@
 export const education = [
   {
+    id: "lbef-cloud-engineering",
+    degree: "B.Sc. (Hons) IT in Cloud Engineering",
+    period: "Present",
+    institution: "Lord Buddha Education Foundation (LBEF College)",
+    image: "https://www.lbef.org/assets/lbef_five-CRGUJr-h.webp",
+  },
+  {
     id: "plus-two",
     degree: "+2 Management (Computer Science)",
     period: "2024 – 2026",
