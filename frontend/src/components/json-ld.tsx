@@ -106,6 +106,13 @@ export function JsonLd() {
     creator: [
       {
         "@type": "SoftwareApplication",
+        name: "Kirana Pasal Management System",
+        applicationCategory: "BusinessApplication",
+        operatingSystem: "Android, iOS, Web",
+        url: `${siteConfig.url}/projects/kirana-pasal`,
+      },
+      {
+        "@type": "SoftwareApplication",
         name: "Scrim",
         applicationCategory: "GameApplication",
         operatingSystem: "Android, Web",
@@ -178,6 +185,10 @@ export function JsonLd() {
     description:
       "Official portfolio and profile of Ganesh Shah (ganeshshah.com), full-stack developer and software engineer from Nepal.",
     primaryImageOfPage: `${siteConfig.url}/profile-ClwFbffV.jpg`,
+    speakable: {
+      "@type": "SpeakableSpecification",
+      cssSelector: ["h1", "#faq", "#recent-work"],
+    },
     dateCreated: "2024-01-01T00:00:00Z",
     dateModified: new Date().toISOString(),
   };

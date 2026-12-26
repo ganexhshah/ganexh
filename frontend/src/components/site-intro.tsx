@@ -53,22 +53,22 @@ export function SiteIntro({ onComplete }: SiteIntroProps) {
 
     tl.fromTo(
       letters,
-      { yPercent: 120, opacity: 0 },
+      { yPercent: 110, opacity: 0 },
       {
         yPercent: 0,
         opacity: 1,
-        duration: 0.8,
-        stagger: 0.06,
+        duration: 0.42,
+        stagger: 0.03,
         ease: "power4.out",
       },
     );
 
-    tl.to({}, { duration: 0.35 });
+    tl.to({}, { duration: 0.1 });
 
     tl.to(content, {
       opacity: 0,
-      y: -10,
-      duration: 0.3,
+      y: -8,
+      duration: 0.2,
       ease: "power2.in",
     });
 
@@ -76,11 +76,11 @@ export function SiteIntro({ onComplete }: SiteIntroProps) {
       panels,
       {
         yPercent: (i: number) => (i === 0 ? -105 : 105),
-        duration: 0.9,
-        stagger: 0.05,
+        duration: 0.48,
+        stagger: 0.03,
         ease: "power4.inOut",
       },
-      "-=0.1",
+      "-=0.08",
     );
 
     tl.set(root, { pointerEvents: "none", visibility: "hidden" });
@@ -95,16 +95,16 @@ export function SiteIntro({ onComplete }: SiteIntroProps) {
   return (
     <div
       ref={rootRef}
-      className="fixed inset-0 z-[100] flex items-center justify-center overflow-hidden bg-black"
+      className="fixed inset-0 z-[100] flex items-center justify-center overflow-hidden bg-white dark:bg-black"
       aria-hidden="true"
     >
       <div
         data-intro-panel
-        className="absolute inset-x-0 top-0 z-10 h-1/2 bg-black"
+        className="absolute inset-x-0 top-0 z-10 h-1/2 bg-white dark:bg-black"
       />
       <div
         data-intro-panel
-        className="absolute inset-x-0 bottom-0 z-10 h-1/2 bg-black"
+        className="absolute inset-x-0 bottom-0 z-10 h-1/2 bg-white dark:bg-black"
       />
 
       <div
@@ -116,7 +116,7 @@ export function SiteIntro({ onComplete }: SiteIntroProps) {
             <span
               key={`${letter}-${index}`}
               data-intro-letter
-              className={`${displayFont.className} inline-block bg-gradient-to-b from-white to-white/80 bg-clip-text text-[clamp(4rem,16vw,10rem)] font-bold tracking-[0.1em] text-transparent opacity-0`}
+              className={`${displayFont.className} inline-block bg-gradient-to-b from-neutral-900 to-neutral-600 bg-clip-text text-[clamp(4rem,16vw,10rem)] font-bold tracking-[0.1em] text-transparent opacity-0 dark:from-white dark:to-white/80`}
             >
               {letter}
             </span>

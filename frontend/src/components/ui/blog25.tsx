@@ -180,6 +180,8 @@ export function Blog25({
                   className="absolute inset-0 size-full object-cover"
                   src={featuredImage.src}
                   alt={featuredImage.alt}
+                  loading="lazy"
+                  decoding="async"
                 />
               </div>
             )}

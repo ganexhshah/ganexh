@@ -85,7 +85,7 @@ export function RecentWorkSection() {
                     src={item.thumbnail}
                     alt={`${item.title} Preview`}
                     fill
-                    loading="lazy"
+                    loading={idx < 2 ? "eager" : "lazy"}
                     unoptimized={item.thumbnail.endsWith(".svg") || item.thumbnail.includes(".svg")}
                     className="object-cover object-top"
                     sizes="(max-width: 768px) 100vw, 320px"

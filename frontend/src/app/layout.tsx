@@ -29,7 +29,7 @@ const myFont = localFont({
 export const metadata: Metadata = {
   metadataBase: new URL(siteConfig.url),
   title: {
-    default: "Ganesh Shah — Full-Stack Developer & Software Engineer | Official Website",
+    default: "Ganesh Shah — Full-Stack Developer & Software Engineer",
     template: "%s | Ganesh Shah — ganeshshah.com",
   },
   description: siteConfig.description,
@@ -102,6 +102,8 @@ export default function RootLayout({
       suppressHydrationWarning
     >
       <head>
+        <link rel="preconnect" href="https://assets.ganeshshah.com" crossOrigin="anonymous" />
+        <link rel="dns-prefetch" href="https://assets.ganeshshah.com" />
         <JsonLd />
         <Script
           id="theme-initializer"

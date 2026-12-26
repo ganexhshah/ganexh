@@ -1,8 +1,6 @@
 import type { Metadata } from "next";
+import dynamic from "next/dynamic";
 
-import { AboutSection } from "@/components/about-section";
-import { BlogsSection } from "@/components/blogs-section";
-import { Footer } from "@/components/footer";
 import { HeroSection } from "@/components/hero-section";
 import { RecentWorkSection } from "@/components/recent-work-section";
 import { getBlogPost, type BlogPost } from "@/data/blogs";
@@ -10,8 +8,20 @@ import { siteConfig } from "@/data/site";
 import { sanityFetch } from "@/sanity/lib/client";
 import { blogsQuery } from "@/sanity/lib/queries";
 
+const AboutSection = dynamic(() =>
+  import("@/components/about-section").then((m) => m.AboutSection),
+);
+const BlogsSection = dynamic(() =>
+  import("@/components/blogs-section").then((m) => m.BlogsSection),
+);
+const Footer = dynamic(() =>
+  import("@/components/footer").then((m) => m.Footer),
+);
+
+export const revalidate = 60;
+
 export const metadata: Metadata = {
-  title: "Ganesh Shah — Full-Stack Developer & Software Engineer | Official Website",
+  title: "Ganesh Shah — Full-Stack Developer & Software Engineer",
   description: siteConfig.description,
   keywords: [...siteConfig.keywords],
   alternates: {

@@ -1,0 +1,29 @@
+# Ganesh Shah
+
+> Official website of Ganesh Shah (ganeshshah.com) — Full-Stack Developer & Software Engineer based in Biratnagar, Nepal.
+
+## About
+Ganesh Shah is a full-stack developer and software engineer specializing in Node.js, NestJS, Next.js, Laravel, TypeScript, React, Flutter, PostgreSQL, and Docker. He focuses on clean architecture, high-performance REST APIs, and end-to-end product engineering.
+
+- Website: https://ganeshshah.com
+- Location: Biratnagar, Koshi Province, Nepal
+- Email: hello.ganeshshah@gmail.com
+- GitHub: https://github.com/ganexhshah
+- LinkedIn: https://www.linkedin.com/in/ganesh-shah2064
+- X / Twitter: https://x.com/ganesh_sha1
+
+## Key Pages
+- [Home](https://ganeshshah.com/): Portfolio overview, recent work, skills, and engineering notes.
+- [About](https://ganeshshah.com/about): Background, engineering philosophy, education, and technical stack.
+- [Projects](https://ganeshshah.com/projects): Full-stack web, mobile, and SaaS projects.
+- [Blogs](https://ganeshshah.com/blogs): Engineering articles and checklists.
+- [Achievements](https://ganeshshah.com/achievements): Awards including Daydream Biratnagar 24-hour Game Jam Winner.
+
+## Featured Projects
+- **Kirana Pasal Management System** (`https://ganeshshah.com/projects/kirana-pasal`): Grocery & retail POS and inventory system built with Flutter, Laravel, PostgreSQL, and Docker.
+- **Scrim** (`https://goscrim.live/` | `https://ganeshshah.com/projects/scrim`): Skill-based Free Fire scrims platform with Clash Squad and Full Map rooms.
+- **NotesChaiyo** (`https://finora.lol/about` | `https://ganeshshah.com/projects/noteschaiyo`): Student notes marketplace with page-by-page viewing and coin rewards.
+- **RestroPRO** (`https://ganeshshah.com/projects/restropro`): Multi-tenant PWA restaurant POS SaaS.
+- **BolKharcha** (`https://ganeshshah.com/projects/bolkharcha`): AI-powered personal finance manager supporting English, Nepali, and Hinglish.
+- **NayaMenu** (`https://ganeshshah.com/projects/nayamenu`): Full-stack restaurant management system with QR digital menu and POS.
+- **P2P Share** (`https://p2pshare-pgvq.vercel.app/` | `https://ganeshshah.com/projects/p2p-share`): Privacy-first WebRTC peer-to-peer file sharing.
