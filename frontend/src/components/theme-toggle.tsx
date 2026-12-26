@@ -4,19 +4,19 @@ import { useEffect, useState } from "react";
 import { Moon, Sun } from "lucide-react";
 
 export function ThemeToggle({ className = "" }: { className?: string }) {
-  const [theme, setTheme] = useState<"dark" | "light">("dark");
+  const [theme, setTheme] = useState<"dark" | "light">("light");
   const [mounted, setMounted] = useState(false);
 
   useEffect(() => {
     setMounted(true);
     try {
       const saved = localStorage.getItem("theme");
-      if (saved === "light") {
-        setTheme("light");
-        document.documentElement.classList.remove("dark");
-      } else {
+      if (saved === "dark") {
         setTheme("dark");
         document.documentElement.classList.add("dark");
+      } else {
+        setTheme("light");
+        document.documentElement.classList.remove("dark");
       }
     } catch {
       // Ignore localStorage errors

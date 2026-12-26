@@ -1,7 +1,6 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { Great_Vibes } from "next/font/google";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { motion, useInView } from "framer-motion";
@@ -9,15 +8,10 @@ import Image from "next/image";
 import { GitHubCalendar } from "react-github-calendar";
 
 import { ScrollReveal } from "@/components/scroll-reveal";
-import { education, quoteContent, skills } from "@/data/about";
+import { education, skills } from "@/data/about";
 import { socialLinks } from "@/data/social";
 
 gsap.registerPlugin(ScrollTrigger);
-
-const scriptFont = Great_Vibes({
-  subsets: ["latin"],
-  weight: "400",
-});
 
 const EASE = [0.16, 1, 0.3, 1] as const;
 
@@ -71,10 +65,10 @@ function EducationSkillsColumn() {
                 />
               </div>
               <div className="min-w-0 flex-1 text-left">
-                <p className="text-sm font-medium leading-snug text-white">
+                <p className="text-sm font-medium leading-snug text-neutral-900 dark:text-white">
                   {item.degree}
                 </p>
-                <p className="mt-1 text-xs text-white/45">{item.institution}</p>
+                <p className="mt-1 text-xs text-neutral-500 dark:text-white/45">{item.institution}</p>
                 <span className="mt-1.5 inline-block rounded-full bg-[#e53935]/10 px-2.5 py-0.5 text-[11px] font-medium text-[#e53935]">
                   {item.period}
                 </span>
@@ -122,7 +116,7 @@ function EducationSkillsColumn() {
               }}
               aria-label={skill}
               title={skill}
-              className="group/skill relative inline-flex size-9 sm:size-10 shrink-0 cursor-default items-center justify-center rounded-full border border-white/25 bg-black/40 p-1.5 sm:p-2 transition-all shadow-sm"
+              className="group/skill relative inline-flex size-9 sm:size-10 shrink-0 cursor-default items-center justify-center rounded-full border border-neutral-200 bg-neutral-100 dark:border-white/25 dark:bg-black/40 p-1.5 sm:p-2 transition-all shadow-sm"
             >
               {skillLogos[skill] ? (
                 <Image
@@ -157,7 +151,7 @@ function GitHubActivity() {
 
   if (!mounted) {
     return (
-      <div className="flex h-[120px] w-full items-center justify-center rounded-lg border border-white/10 bg-black/30 text-[10px] uppercase tracking-[0.16em] text-white/35">
+      <div className="flex h-[120px] w-full items-center justify-center rounded-lg border border-neutral-200 bg-neutral-50 text-[10px] uppercase tracking-[0.16em] text-neutral-400 dark:border-white/10 dark:bg-black/30 dark:text-white/35">
         Loading contributions…
       </div>
     );
@@ -165,14 +159,15 @@ function GitHubActivity() {
 
   return (
     <div className="w-full overflow-hidden">
-      <div className="w-full max-w-full origin-left scale-[0.92] text-[10px] text-white/50 sm:scale-100 [&_.react-activity-calendar]:!max-w-full [&_.react-activity-calendar]:!w-full [&_svg]:!max-w-full [&_svg]:h-auto">
+      <div className="w-full max-w-full origin-left scale-[0.92] text-[10px] text-neutral-500 dark:text-white/50 sm:scale-100 [&_.react-activity-calendar]:!max-w-full [&_.react-activity-calendar]:!w-full [&_svg]:!max-w-full [&_svg]:h-auto">
         <GitHubCalendar
           username="ganexhshah"
-          colorScheme="dark"
+          colorScheme="light"
           blockSize={8}
           blockMargin={2}
           fontSize={10}
           theme={{
+            light: ["#f4f4f5", "#fecaca", "#f87171", "#ef4444", "#e53935"],
             dark: ["#1a0a0a", "#5c1515", "#8b1a1a", "#c62828", "#e53935"],
           }}
           labels={{
@@ -187,51 +182,18 @@ function GitHubActivity() {
 function QuoteCtaColumn() {
   return (
     <ScrollReveal delay={0.2} y={20} className="h-full">
-      <div className="relative flex h-full flex-col justify-between overflow-hidden px-5 py-6 sm:px-7 sm:py-8">
+      <div className="relative flex h-full flex-col justify-center overflow-hidden px-5 py-6 sm:px-7 sm:py-8">
         <div
           aria-hidden="true"
           className="pointer-events-none absolute -right-8 -top-8 size-32 rounded-full bg-[#e53935]/10 blur-3xl"
         />
-
-        <div className="relative z-[1] flex flex-col items-center text-center">
-          <motion.span
-            initial={{ opacity: 0, scale: 0.6 }}
-            whileInView={{ opacity: 1, scale: 1 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.6, ease: EASE }}
-            aria-hidden="true"
-            className="inline-block text-4xl font-serif leading-none text-[#e53935] sm:text-5xl"
-          >
-            &ldquo;
-          </motion.span>
-
-          <motion.blockquote
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.7, ease: EASE, delay: 0.15 }}
-            className="mt-1 max-w-sm text-base leading-relaxed text-white sm:text-lg"
-          >
-            {quoteContent.text}
-          </motion.blockquote>
-
-          <motion.p
-            initial={{ opacity: 0, y: 12 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.7, ease: EASE, delay: 0.35 }}
-            className={`${scriptFont.className} mt-4 text-2xl text-white sm:text-3xl`}
-          >
-            {quoteContent.signature}
-          </motion.p>
-        </div>
 
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.7, ease: EASE, delay: 0.25 }}
-          className="relative z-[1] mt-6 w-full border-t border-white/10 pt-5"
+          className="relative z-[1] w-full"
         >
           <div className="mb-3 flex items-center justify-between gap-3">
             <p className="text-[10px] font-semibold uppercase tracking-[0.18em] text-[#e53935]">
@@ -241,7 +203,7 @@ function QuoteCtaColumn() {
               href={socialLinks.github}
               target="_blank"
               rel="noopener noreferrer"
-              className="shrink-0 text-[10px] uppercase tracking-[0.14em] text-white/40 transition-colors hover:text-[#e53935]"
+              className="shrink-0 text-[10px] uppercase tracking-[0.14em] text-neutral-500 transition-colors hover:text-[#e53935] dark:text-white/40"
             >
               @ganexhshah
             </a>
@@ -249,10 +211,10 @@ function QuoteCtaColumn() {
 
           <GitHubActivity />
 
-          <div className="mt-3 flex items-center justify-between text-[9px] uppercase tracking-[0.12em] text-white/35">
+          <div className="mt-3 flex items-center justify-between text-[9px] uppercase tracking-[0.12em] text-neutral-400 dark:text-white/35">
             <span>Less</span>
             <div className="flex items-center gap-1">
-              {["#1a0a0a", "#5c1515", "#8b1a1a", "#c62828", "#e53935"].map(
+              {["#f4f4f5", "#fecaca", "#f87171", "#ef4444", "#e53935"].map(
                 (color) => (
                   <span
                     key={color}

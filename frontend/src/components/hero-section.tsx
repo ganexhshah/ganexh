@@ -4,6 +4,7 @@ import { motion } from "framer-motion";
 import Image from "next/image";
 
 import { Navbar } from "@/components/navbar";
+import MetallicButton from "@/components/ui/metallic-button";
 
 const EASE = [0.16, 1, 0.3, 1] as const;
 
@@ -55,14 +56,18 @@ export function HeroSection({
               understanding how things work end to end.
             </p>
 
-            <a
-              href="https://assets.ganeshshah.com/ganeshsahu_cv%20(1).pdf"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="mt-4 inline-flex items-center rounded-full border border-neutral-300 px-4 py-2 text-sm font-medium text-neutral-800 transition-colors hover:border-[#e53935] hover:text-[#e53935] dark:border-white/20 dark:text-white dark:hover:border-[#e53935] dark:hover:text-[#e53935]"
-            >
-              View CV
-            </a>
+            <div className="mt-4">
+              <MetallicButton
+                label="View CV"
+                onClick={() =>
+                  window.open(
+                    "https://assets.ganeshshah.com/ganeshsahu_cv%20(1).pdf",
+                    "_blank",
+                    "noopener,noreferrer",
+                  )
+                }
+              />
+            </div>
           </div>
 
           {/* Right Avatar Character */}

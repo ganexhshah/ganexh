@@ -98,7 +98,7 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${googleSans.variable} ${myFont.variable} dark h-full font-sans antialiased`}
+      className={`${googleSans.variable} ${myFont.variable} h-full font-sans antialiased`}
       suppressHydrationWarning
     >
       <head>
@@ -111,10 +111,10 @@ export default function RootLayout({
               (function() {
                 try {
                   var theme = localStorage.getItem('theme');
-                  if (theme === 'light') {
-                    document.documentElement.classList.remove('dark');
-                  } else {
+                  if (theme === 'dark') {
                     document.documentElement.classList.add('dark');
+                  } else {
+                    document.documentElement.classList.remove('dark');
                   }
                 } catch (e) {}
               })();
@@ -128,7 +128,7 @@ export default function RootLayout({
           data-website-id="fad22da2-3d88-4b2a-a79b-ad1e32a83ad8"
         />
       </head>
-      <body className="flex min-h-full flex-col bg-neutral-50 text-neutral-900 transition-colors duration-300 dark:bg-black dark:text-white md:cursor-none">
+      <body className="flex min-h-full flex-col bg-white text-neutral-900 transition-colors duration-300 dark:bg-black dark:text-white md:cursor-none">
         <GsapExperience>{children}</GsapExperience>
         <Analytics />
       </body>

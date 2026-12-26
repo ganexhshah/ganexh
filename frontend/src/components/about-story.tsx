@@ -96,18 +96,16 @@ export function AboutStory({ className = "" }: AboutStoryProps) {
             </h2>
           </div>
 
-          {/* Right: Circular Profile Image */}
+          {/* Right: Profile Image */}
           <div data-story-avatar className="shrink-0">
-            <div className="group relative isolate size-24 overflow-hidden rounded-full border-2 border-[#e53935]/60 bg-black shadow-[0_0_36px_-6px_rgba(229,57,53,0.55)] transition-transform duration-500 hover:scale-105 sm:size-32 md:size-36">
-              <Image
-                src="/profile-ClwFbffV.jpg"
-                alt="Ganesh Shah"
-                fill
-                loading="lazy"
-                className="object-cover"
-                sizes="(max-width: 640px) 96px, (max-width: 768px) 128px, 144px"
-              />
-            </div>
+            <Image
+              src="/profile-ClwFbffV.jpg"
+              alt="Ganesh Shah"
+              width={400}
+              height={400}
+              loading="lazy"
+              className="h-auto w-28 transition-transform duration-500 hover:scale-105 sm:w-36 md:w-44"
+            />
           </div>
         </div>
 

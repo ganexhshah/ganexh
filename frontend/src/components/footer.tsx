@@ -38,7 +38,7 @@ function NepalClock() {
   }, []);
 
   return (
-    <span className="tabular-nums text-white/45">
+    <span className="tabular-nums text-neutral-500 dark:text-white/45">
       Nepal {time}
     </span>
   );
@@ -112,7 +112,7 @@ export function Footer() {
   return (
     <footer
       ref={footerRef}
-      className="relative w-full overflow-hidden border-t border-white/10 bg-black px-4 pb-4 pt-6 sm:px-6 sm:pt-8 lg:px-8"
+      className="relative w-full overflow-hidden border-t border-neutral-200 bg-white px-4 pb-4 pt-6 sm:px-6 sm:pt-8 lg:px-8 dark:border-white/10 dark:bg-black"
     >
       <div
         aria-hidden="true"
@@ -139,7 +139,7 @@ export function Footer() {
           <span
             key={`${letter}-${index}`}
             data-letter
-            className="inline-block origin-bottom bg-gradient-to-b from-white via-white/85 to-white/25 bg-clip-text text-[clamp(4.5rem,20vw,18rem)] tracking-[0.03em] text-transparent"
+            className="inline-block origin-bottom bg-gradient-to-b from-neutral-900 via-neutral-700 to-neutral-300 bg-clip-text text-[clamp(4.5rem,20vw,18rem)] tracking-[0.03em] text-transparent dark:from-white dark:via-white/85 dark:to-white/25"
           >
             {letter}
           </span>
@@ -172,7 +172,7 @@ export function Footer() {
 
         <a
           href={socialLinks.mailto}
-          className="group inline-flex items-center gap-2 text-xs sm:text-sm font-medium text-white/60 transition-colors hover:text-white"
+          className="group inline-flex items-center gap-2 text-xs sm:text-sm font-medium text-neutral-600 transition-colors hover:text-neutral-900 dark:text-white/60 dark:hover:text-white"
         >
           <Mail className="size-3.5 text-[#e53935]" />
           <span className="font-mono tracking-wide group-hover:underline underline-offset-4">
@@ -193,7 +193,7 @@ export function Footer() {
               rel={
                 link.href.startsWith("http") ? "noopener noreferrer" : undefined
               }
-              className="group relative text-[11px] uppercase tracking-[0.18em] text-white/50 transition-colors hover:text-[#e53935]"
+              className="group relative text-[11px] uppercase tracking-[0.18em] text-neutral-500 transition-colors hover:text-[#e53935] dark:text-white/50"
             >
               {link.label}
               <span className="absolute -bottom-1 left-0 h-px w-0 bg-[#e53935] transition-all duration-300 group-hover:w-full" />
@@ -204,12 +204,12 @@ export function Footer() {
 
       <div
         data-footer-item
-        className="relative mx-auto mt-5 flex w-full max-w-7xl flex-col items-center justify-between gap-2 border-t border-white/10 pt-4 text-[10px] tracking-[0.16em] text-white/40 sm:mt-6 sm:flex-row sm:text-[11px]"
+        className="relative mx-auto mt-5 flex w-full max-w-7xl flex-col items-center justify-between gap-2 border-t border-neutral-200 pt-4 text-[10px] tracking-[0.16em] text-neutral-500 sm:mt-6 sm:flex-row sm:text-[11px] dark:border-white/10 dark:text-white/40"
       >
         <p className="uppercase">Ganesh Shah &copy; 2026</p>
         <a
           href={socialLinks.mailto}
-          className="font-mono text-white/50 transition-colors hover:text-[#e53935]"
+          className="font-mono text-neutral-600 transition-colors hover:text-[#e53935] dark:text-white/50"
         >
           {socialLinks.email}
         </a>

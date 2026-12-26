@@ -4,14 +4,11 @@ import { AboutSection } from "@/components/about-section";
 import { BlogsSection } from "@/components/blogs-section";
 import { Footer } from "@/components/footer";
 import { HeroSection } from "@/components/hero-section";
-import { ProjectsSection } from "@/components/projects-section";
 import { RecentWorkSection } from "@/components/recent-work-section";
-import { SvgTextBand } from "@/components/svg-text-band";
 import { getBlogPost, type BlogPost } from "@/data/blogs";
-import { getProject, type Project } from "@/data/projects";
 import { siteConfig } from "@/data/site";
 import { sanityFetch } from "@/sanity/lib/client";
-import { blogsQuery, projectsQuery } from "@/sanity/lib/queries";
+import { blogsQuery } from "@/sanity/lib/queries";
 
 export const metadata: Metadata = {
   title: "Ganesh Shah — Full-Stack Developer & Software Engineer | Official Website",
@@ -45,39 +42,10 @@ export const metadata: Metadata = {
 };
 
 export default async function Home() {
-  let sanityProjects: Project[] | undefined;
   let sanityBlogs: BlogPost[] | undefined;
 
   try {
-    const [pData, bData] = await Promise.all([
-      sanityFetch({ query: projectsQuery }),
-      sanityFetch({ query: blogsQuery }),
-    ]);
-
-    if (Array.isArray(pData) && pData.length > 0) {
-      sanityProjects = pData.map((p: any) => {
-        const fallbackProject = getProject(p.slug || p.id);
-        return {
-          id: p.slug || p.id || p._id,
-          client: p.client || fallbackProject?.client || p.title,
-          title: p.title,
-          description: p.description || fallbackProject?.description || "",
-          image: p.image || fallbackProject?.image || "/projects/scrim.png",
-          href: `/projects/${p.slug || p.id}`,
-          year: p.year || fallbackProject?.year || "2026",
-          role: p.role || fallbackProject?.role || "Developer",
-          status: p.status || fallbackProject?.status || "Completed",
-          featured: Boolean(p.featured),
-          techStack: p.techStack || fallbackProject?.techStack || [],
-          content: p.content || fallbackProject?.content || [],
-          features: p.features || fallbackProject?.features || [],
-          challenges: p.challenges || fallbackProject?.challenges || [],
-          liveDemo: p.liveDemo || fallbackProject?.liveDemo,
-          github: p.github || fallbackProject?.github,
-          gallery: p.gallery || fallbackProject?.gallery || [],
-        };
-      });
-    }
+    const bData = await sanityFetch({ query: blogsQuery });
 
     if (Array.isArray(bData) && bData.length > 0) {
       sanityBlogs = bData.map((b: any) => {
@@ -111,19 +79,13 @@ export default async function Home() {
   }
 
   return (
-    <div className="min-h-screen bg-neutral-50 text-neutral-900 transition-colors duration-300 dark:bg-black dark:text-white">
+    <div className="min-h-screen bg-white text-neutral-900 transition-colors duration-300 dark:bg-black dark:text-white">
       <HeroSection />
 
-      <SvgTextBand text="PROJECTS · BUILD · SHIP · ITERATE ·" />
-      <ProjectsSection showViewAll initialProjects={sanityProjects} />
-
-      <SvgTextBand text="RECENT WORK · CLIENTS · CRAFT · DELIVER ·" />
       <RecentWorkSection />
 
-      <SvgTextBand text="ABOUT · CRAFT · PROCESS · DETAIL ·" />
       <AboutSection />
 
-      <SvgTextBand text="BLOGS · LEARN · WRITE · EXPLORE ·" />
       <BlogsSection showViewAll initialBlogs={sanityBlogs} />
 
       <Footer />

@@ -1,11 +1,12 @@
 "use client";
 
-import { useId } from "react";
+import { useId, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { motion } from "framer-motion";
 
 import { recentWorks } from "@/data/recent-work";
+import MetallicButton from "@/components/ui/metallic-button";
 
 const SMOOTH_EASE = [0.16, 1, 0.3, 1] as const;
 
@@ -17,17 +18,21 @@ function getDisplayUrl(url?: string) {
 
 export function RecentWorkSection() {
   const headingId = useId();
+  const [showAll, setShowAll] = useState(false);
+  const initialCount = 4;
+  const visibleWorks = showAll ? recentWorks : recentWorks.slice(0, initialCount);
+  const hasMore = recentWorks.length > initialCount;
 
   return (
     <section
       id="recent-work"
       aria-labelledby={headingId}
-      className="relative flex w-full flex-col items-center justify-center overflow-hidden px-4 py-12 sm:px-6 sm:py-16 lg:px-8"
+      className="relative flex w-full flex-col items-center justify-center overflow-hidden bg-white px-4 py-12 sm:px-6 sm:py-16 lg:px-8 dark:bg-black"
     >
-      {/* Subtle ambient lighting */}
+      {/* Subtle ambient lighting in dark mode */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_50%_20%,rgba(229,57,53,0.06),transparent_65%)]"
+        className="pointer-events-none absolute inset-0 dark:bg-[radial-gradient(ellipse_at_50%_20%,rgba(229,57,53,0.06),transparent_65%)]"
       />
 
       <div className="relative mx-auto flex w-full max-w-4xl flex-col items-center">
@@ -52,7 +57,7 @@ export function RecentWorkSection() {
 
         {/* Project Showcase List: Tight gap between items, no outer background box */}
         <div className="flex w-full flex-col gap-5 sm:gap-6">
-          {recentWorks.map((item, idx) => {
+          {visibleWorks.map((item, idx) => {
             const displayUrl = getDisplayUrl(item.liveUrl);
             const isExternal = item.liveUrl?.startsWith("http");
 
@@ -74,7 +79,7 @@ export function RecentWorkSection() {
                   href={item.liveUrl || "#"}
                   target={isExternal ? "_blank" : undefined}
                   rel={isExternal ? "noopener noreferrer" : undefined}
-                  className="relative h-[155px] w-full shrink-0 overflow-hidden rounded-xl border border-white/10 shadow-lg transition-all duration-300 hover:border-white/25 sm:h-[175px] md:w-[280px] lg:w-[320px]"
+                  className="relative h-[155px] w-full shrink-0 overflow-hidden rounded-xl border border-neutral-200 bg-white shadow-lg transition-all duration-300 hover:border-neutral-300 sm:h-[175px] md:w-[280px] lg:w-[320px] dark:border-white/10 dark:bg-neutral-950 dark:hover:border-white/25"
                 >
                   <Image
                     src={item.thumbnail}
@@ -140,6 +145,15 @@ export function RecentWorkSection() {
             );
           })}
         </div>
+
+        {hasMore && (
+          <div className="mt-8 flex justify-center sm:mt-10">
+            <MetallicButton
+              label={showAll ? "Show less" : "See more"}
+              onClick={() => setShowAll((prev) => !prev)}
+            />
+          </div>
+        )}
       </div>
     </section>
   );
